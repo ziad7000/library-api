@@ -1,4 +1,4 @@
-# Render Blueprint for Automated Cloud Deployment
+# Render Blueprint for Automated Cloud Deployment (with external Neon PostgreSQL)
 # https://render.com/docs/blueprint-spec
 services:
   - type: web
@@ -10,35 +10,10 @@ services:
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: dev
-      - key: DB_HOST
-        fromDatabase:
-          name: library-postgres
-          property: host
-      - key: DB_PORT
-        fromDatabase:
-          name: library-postgres
-          property: port
-      - key: DB_NAME
-        fromDatabase:
-          name: library-postgres
-          property: database
-      - key: DB_USER
-        fromDatabase:
-          name: library-postgres
-          property: user
-      - key: DB_PASSWORD
-        fromDatabase:
-          name: library-postgres
-          property: password
+      - key: SPRING_DATASOURCE_URL
+        sync: false # Set to your Neon PostgreSQL direct connection string (postgresql://...?sslmode=require)
       - key: JWT_SECRET
         generateValue: true
       - key: PORT
         value: 8080
     healthCheckPath: /actuator/health
-
-databases:
-  - name: library-postgres
-    databaseName: library
-    user: library_user
-    plan: free
-    region: oregon

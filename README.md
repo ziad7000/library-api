@@ -192,24 +192,25 @@ Located in `com.library.loan.LoanConcurrencyIntegrationTest`:
 
 ## 📐 Architecture Decision Records (ADR)
 
-Significant technical trade-offs are documented in [docs/DECISIONS.md](file:///Users/ziad/Desktop/library%20api/docs/DECISIONS.md):
+Significant technical trade-offs are documented in [docs/DECISIONS.md](docs/DECISIONS.md):
 
-- **[ADR-001](file:///Users/ziad/Desktop/library%20api/docs/DECISIONS.md#adr-001-primary-key-strategy-uuid-vs-auto-increment-bigint):** UUID vs. Auto-Increment Primary Keys (Security & distributed generation)
-- **[ADR-002](file:///Users/ziad/Desktop/library%20api/docs/DECISIONS.md#adr-002-stateless-jwt-authentication--short-expiration):** Stateless JWT vs. Server-Side Sessions
-- **[ADR-003](file:///Users/ziad/Desktop/library%20api/docs/DECISIONS.md#adr-003-password-hashing-with-bcrypt):** BCrypt Adaptive Hashing Strategy
-- **[ADR-004](file:///Users/ziad/Desktop/library%20api/docs/DECISIONS.md#adr-004-concurrency-strategy-for-inventory-updates-atomic-conditional-update):** Atomic Conditional Update vs. Pessimistic / Optimistic Locking
-- **[ADR-005](file:///Users/ziad/Desktop/library%20api/docs/DECISIONS.md#adr-005-schema-management-via-flyway-vs-hibernate-ddl-auto):** Versioned Flyway Migrations vs. Hibernate DDL Auto
-- **[ADR-006](file:///Users/ziad/Desktop/library%20api/docs/DECISIONS.md#adr-006-multi-stage-dockerfile-with-least-privilege-execution):** Multi-Stage Containerization with Unprivileged User
-- **[ADR-007](file:///Users/ziad/Desktop/library%20api/docs/DECISIONS.md#adr-007-integration-testing-with-testcontainers-postgresql-vs-in-memory-h2):** Testcontainers PostgreSQL vs. In-Memory H2
-- **[ADR-008](file:///Users/ziad/Desktop/library%20api/docs/DECISIONS.md#adr-008-cloud-database-connection-string-normalization-render--heroku-uri-support):** Cloud Database Connection String Normalization (Render / Heroku URI Support)
+- **[ADR-001](docs/DECISIONS.md#adr-001-primary-key-strategy-uuid-vs-auto-increment-bigint):** UUID vs. Auto-Increment Primary Keys (Security & distributed generation)
+- **[ADR-002](docs/DECISIONS.md#adr-002-stateless-jwt-authentication--short-expiration):** Stateless JWT vs. Server-Side Sessions
+- **[ADR-003](docs/DECISIONS.md#adr-003-password-hashing-with-bcrypt):** BCrypt Adaptive Hashing Strategy
+- **[ADR-004](docs/DECISIONS.md#adr-004-concurrency-strategy-for-inventory-updates-atomic-conditional-update):** Atomic Conditional Update vs. Pessimistic / Optimistic Locking
+- **[ADR-005](docs/DECISIONS.md#adr-005-schema-management-via-flyway-vs-hibernate-ddl-auto):** Versioned Flyway Migrations vs. Hibernate DDL Auto
+- **[ADR-006](docs/DECISIONS.md#adr-006-multi-stage-dockerfile-with-least-privilege-execution):** Multi-Stage Containerization with Unprivileged User
+- **[ADR-007](docs/DECISIONS.md#adr-007-integration-testing-with-testcontainers-postgresql-vs-in-memory-h2):** Testcontainers PostgreSQL vs. In-Memory H2
+- **[ADR-008](docs/DECISIONS.md#adr-008-cloud-database-connection-string-normalization-render--heroku-uri-support):** Cloud Database Connection String Normalization (Neon / Render / Heroku URI Support)
 
 ---
 
-## ☁️ Cloud Deployment (Render / Railway)
+## ☁️ Cloud Deployment (Render + Neon PostgreSQL)
 
-This repository includes a 1-click declarative infrastructure blueprint:
-- **Render:** Connect repository and select **New + Blueprint**; Render reads `render.yaml` to provision both the managed PostgreSQL database and the web service container automatically.
-- **Railway:** Connect repository and deploy using the multi-stage `Dockerfile`.
+The live deployment runs the Dockerized Spring Boot API on **Render** backed by serverless **Neon PostgreSQL 17**:
+- **Database (Neon):** Provision a free-tier PostgreSQL 17 database on [neon.tech](https://neon.tech) and copy the direct connection string (`postgresql://...?sslmode=require`). `DatabaseUrlEnvironmentPostProcessor` automatically normalizes it to a JDBC URL and extracts credentials on boot.
+- **Web Service (Render):** Connect this repository using [render.yaml](render.yaml) (**New + Blueprint**) and supply `SPRING_DATASOURCE_URL` in the Render dashboard.
+- **Railway / Any Container Host:** Deploy directly using the multi-stage `Dockerfile` and set `SPRING_DATASOURCE_URL` and `JWT_SECRET`.
 
 ---
 
