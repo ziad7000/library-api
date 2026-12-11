@@ -83,7 +83,7 @@ public class BookService {
             Pageable pageable
     ) {
         Page<Book> books = bookRepository.search(
-                (query != null && !query.isBlank()) ? query.trim() : null,
+                (query != null && !query.isBlank()) ? query.trim() : "",
                 authorId,
                 categoryId,
                 availableOnly,

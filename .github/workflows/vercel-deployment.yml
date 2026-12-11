@@ -1,0 +1,23 @@
+name: Vercel Production Deployment
+
+on:
+  status:
+  workflow_dispatch:
+
+jobs:
+  vercel-production:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.context == 'Vercel' &&
+       github.event.state == 'success' &&
+       contains(github.event.branches.*.name, 'main'))
+    runs-on: ubuntu-latest
+    environment:
+      name: Production
+      url: https://library-api-byziad.vercel.app/swagger-ui.html
+    steps:
+      - name: Verify Live Vercel Deployment Health
+        run: |
+          STATUS=$(curl -sS --fail --retry 5 --retry-delay 5 https://library-api-byziad.vercel.app/actuator/health)
+          echo "Health check response: $STATUS"
+          echo "$STATUS" | grep -q '"UP"'
