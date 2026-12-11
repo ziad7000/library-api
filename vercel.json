@@ -1,5 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "fluid": true,
-  "regions": ["pdx1"]
+  "regions": ["pdx1"],
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/swagger-ui/index.html",
+      "permanent": false
+    }
+  ]
 }
