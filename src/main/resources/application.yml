@@ -1,11 +1,16 @@
 server:
   port: ${PORT:8080}
+  forward-headers-strategy: framework
+  shutdown: graceful
   servlet:
     context-path: /
 
 spring:
   application:
     name: library-api
+
+  lifecycle:
+    timeout-per-shutdown-phase: 25s
 
   profiles:
     active: dev
@@ -15,6 +20,10 @@ spring:
     username: ${SPRING_DATASOURCE_USERNAME:${DB_USER:library_user}}
     password: ${SPRING_DATASOURCE_PASSWORD:${DB_PASSWORD:changeme}}
     driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 0
+      idle-timeout: 30000
 
   jpa:
     hibernate:

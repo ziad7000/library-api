@@ -36,6 +36,7 @@ target/
 ### Environment / Secrets ###
 .env
 *.env.local
+.vercel
 
 ### Logs ###
 logs/
