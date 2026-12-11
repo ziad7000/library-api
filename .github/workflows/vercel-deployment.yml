@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: Production
-      url: https://library-api-byziad.vercel.app/swagger-ui.html
+      url: https://library-api-byziad.vercel.app/
     steps:
       - name: Verify Live Vercel Deployment Health
         run: |

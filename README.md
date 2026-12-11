@@ -16,8 +16,7 @@
 ## 🌐 Interactive OpenAPI / Swagger UI
 
 Interactive Swagger documentation is available at:
-- Local: `http://localhost:8080/swagger-ui.html`
-- Live Deployment: [https://library-api-byziad.vercel.app/swagger-ui.html](https://library-api-byziad.vercel.app/swagger-ui.html)
+- Live Deployment: [https://library-api-byziad.vercel.app/](https://library-api-byziad.vercel.app/)
 - Live Health Check: [https://library-api-byziad.vercel.app/actuator/health](https://library-api-byziad.vercel.app/actuator/health)
 
 

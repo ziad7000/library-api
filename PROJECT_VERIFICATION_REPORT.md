@@ -11,7 +11,7 @@ This document contains verified, empirical facts and measured metrics for the **
 * **Repository URL:** `https://github.com/ziad7000/library-api.git`
   * *Verification Command:* `git remote get-url origin`
   * *Output:* `https://github.com/ziad7000/library-api.git`
-* **Live Deployment URL:** [https://library-api-byziad.vercel.app/swagger-ui.html](https://library-api-byziad.vercel.app/swagger-ui.html)
+* **Live Deployment URL:** [https://library-api-byziad.vercel.app/](https://library-api-byziad.vercel.app/)
   * *Health Check:* [https://library-api-byziad.vercel.app/actuator/health](https://library-api-byziad.vercel.app/actuator/health) (HTTP 200 `UP`)
 * **Tech Stack & Versions (from `pom.xml`):**
   * **Language / Runtime:** Java 21 LTS (`<java.version>21</java.version>`)
