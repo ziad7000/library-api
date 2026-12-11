@@ -158,22 +158,22 @@ Use **Testcontainers PostgreSQL** for all repository and integration test suites
 
 ---
 
-## ADR-008: Cloud Database Connection String Normalization (Render / Heroku URI Support)
+## ADR-008: Cloud Database Connection String Normalization (Neon / PaaS URI Support)
 
 - **Status:** Accepted
-- **Date:** 2026-11-19
+- **Date:** 2026-11-19 (Updated 2026-12-11)
 - **Deciders:** Engineering Team
 
 ### Context
-Cloud PaaS providers like Render, Heroku, and Railway inject managed database credentials as unified URI strings (e.g. `postgresql://user:password@host:port/database` or `postgres://...`). The official PostgreSQL JDBC driver (`pgjdbc`), however, requires the `jdbc:postgresql://` protocol prefix and explicitly rejects URI authority credentials (`user:password@`), throwing `java.lang.RuntimeException: Driver org.postgresql.Driver claims to not accept jdbcUrl`.
+Serverless database providers and cloud PaaS platforms like Neon, Vercel, Heroku, and Railway supply managed database credentials as unified URI strings (e.g. `postgresql://user:password@host:port/database?sslmode=require` or `postgres://...`). The official PostgreSQL JDBC driver (`pgjdbc`), however, requires the `jdbc:postgresql://` protocol prefix and explicitly rejects URI authority credentials (`user:password@`), throwing `java.lang.RuntimeException: Driver org.postgresql.Driver claims to not accept jdbcUrl`.
 
 ### Decision
 Implement a dual-resilience strategy:
-1. Configure Render Blueprint (`render.yaml`) to bind granular environment variables (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`) via `fromDatabase`.
-2. Implement a custom Spring Boot `EnvironmentPostProcessor` (`DatabaseUrlEnvironmentPostProcessor`) that intercepts unified cloud database URIs (`SPRING_DATASOURCE_URL`, `DATABASE_URL`, or `spring.datasource.url`), extracts credentials and parameters, and normalizes them into standard JDBC connection properties before connection pools initialize.
+1. Support discrete environment variables (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`) for local Docker Compose and traditional container hosts.
+2. Implement a custom Spring Boot `EnvironmentPostProcessor` (`DatabaseUrlEnvironmentPostProcessor`) that intercepts unified cloud database URIs (`SPRING_DATASOURCE_URL`, `DATABASE_URL`, or `spring.datasource.url`), extracts credentials and query parameters, and normalizes them into standard JDBC connection properties before HikariCP or Flyway initialize.
 
 ### Rationale
-1. **Universal Portability:** The service boots seamlessly regardless of how the cloud provider injects database configuration—whether via discrete environment variables or a single unified URI.
+1. **Universal Portability:** The service boots seamlessly on Vercel Container Functions, Docker Compose, or any cloud host regardless of how database configuration is injected.
 2. **Early Lifecycle Execution:** Operating at the `EnvironmentPostProcessor` phase guarantees normalization before HikariCP or Flyway bootstrap, preventing driver handshake crashes.
-3. **Zero Boilerplate for Operators:** Developers deploying to Render or similar cloud platforms require zero manual string manipulation or custom entrypoint shell scripts.
+3. **Co-Located Cloud Performance:** Deployed on Vercel in `pdx1` (US West, Oregon) alongside Neon PostgreSQL in AWS `us-west-2` for minimal database round-trip latency.
 

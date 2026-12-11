@@ -17,8 +17,8 @@
 
 Interactive Swagger documentation is available at:
 - Local: `http://localhost:8080/swagger-ui.html`
-- Live Deployment: [https://library-api-o22a.onrender.com/swagger-ui.html](https://library-api-o22a.onrender.com/swagger-ui.html)
-- Live Health Check: [https://library-api-o22a.onrender.com/actuator/health](https://library-api-o22a.onrender.com/actuator/health)
+- Live Deployment: [https://library-api-byziad.vercel.app/swagger-ui.html](https://library-api-byziad.vercel.app/swagger-ui.html)
+- Live Health Check: [https://library-api-byziad.vercel.app/actuator/health](https://library-api-byziad.vercel.app/actuator/health)
 
 
 ---
@@ -201,16 +201,16 @@ Significant technical trade-offs are documented in [docs/DECISIONS.md](docs/DECI
 - **[ADR-005](docs/DECISIONS.md#adr-005-schema-management-via-flyway-vs-hibernate-ddl-auto):** Versioned Flyway Migrations vs. Hibernate DDL Auto
 - **[ADR-006](docs/DECISIONS.md#adr-006-multi-stage-dockerfile-with-least-privilege-execution):** Multi-Stage Containerization with Unprivileged User
 - **[ADR-007](docs/DECISIONS.md#adr-007-integration-testing-with-testcontainers-postgresql-vs-in-memory-h2):** Testcontainers PostgreSQL vs. In-Memory H2
-- **[ADR-008](docs/DECISIONS.md#adr-008-cloud-database-connection-string-normalization-render--heroku-uri-support):** Cloud Database Connection String Normalization (Neon / Render / Heroku URI Support)
+- **[ADR-008](docs/DECISIONS.md#adr-008-cloud-database-connection-string-normalization-neon--paas-uri-support):** Cloud Database Connection String Normalization (Neon / PaaS URI Support)
 
 ---
 
-## ☁️ Cloud Deployment (Render + Neon PostgreSQL)
+## ☁️ Cloud Deployment (Vercel + Neon PostgreSQL)
 
-The live deployment runs the Dockerized Spring Boot API on **Render** backed by serverless **Neon PostgreSQL 17**:
-- **Database (Neon):** Provision a free-tier PostgreSQL 17 database on [neon.tech](https://neon.tech) and copy the direct connection string (`postgresql://...?sslmode=require`). `DatabaseUrlEnvironmentPostProcessor` automatically normalizes it to a JDBC URL and extracts credentials on boot.
-- **Web Service (Render):** Connect this repository using [render.yaml](render.yaml) (**New + Blueprint**) and supply `SPRING_DATASOURCE_URL` in the Render dashboard.
-- **Railway / Any Container Host:** Deploy directly using the multi-stage `Dockerfile` and set `SPRING_DATASOURCE_URL` and `JWT_SECRET`.
+The live deployment runs the Dockerized Spring Boot API on **Vercel Functions (Container Runtime, `pdx1` US West Oregon)** backed by co-located serverless **Neon PostgreSQL 17 (`us-west-2`)**:
+- **Container Runtime (`Dockerfile.vercel` + `vercel.json`):** Vercel builds the multi-stage Java 21 Alpine OCI image, runs it on Fluid Compute in `pdx1`, and scales to zero with graceful `SIGTERM` shutdown.
+- **Database (Neon):** Serverless PostgreSQL 17 database on [neon.tech](https://neon.tech) in `us-west-2`. `DatabaseUrlEnvironmentPostProcessor` automatically normalizes the `postgresql://...?sslmode=require` connection string to a JDBC URL and extracts credentials on boot.
+- **Environment Variables:** Configure `SPRING_DATASOURCE_URL`, `JWT_SECRET`, and `PORT=8080` in Vercel Project Settings.
 
 ---
 

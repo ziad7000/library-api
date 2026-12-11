@@ -11,8 +11,8 @@ This document contains verified, empirical facts and measured metrics for the **
 * **Repository URL:** `https://github.com/ziad7000/library-api.git`
   * *Verification Command:* `git remote get-url origin`
   * *Output:* `https://github.com/ziad7000/library-api.git`
-* **Live Deployment URL:** [https://library-api-o22a.onrender.com/swagger-ui.html](https://library-api-o22a.onrender.com/swagger-ui.html)
-  * *Health Check:* [https://library-api-o22a.onrender.com/actuator/health](https://library-api-o22a.onrender.com/actuator/health) (HTTP 200 `UP`)
+* **Live Deployment URL:** [https://library-api-byziad.vercel.app/swagger-ui.html](https://library-api-byziad.vercel.app/swagger-ui.html)
+  * *Health Check:* [https://library-api-byziad.vercel.app/actuator/health](https://library-api-byziad.vercel.app/actuator/health) (HTTP 200 `UP`)
 * **Tech Stack & Versions (from `pom.xml`):**
   * **Language / Runtime:** Java 21 LTS (`<java.version>21</java.version>`)
   * **Framework:** Spring Boot 3.4.2 (`<version>3.4.2</version>`)
@@ -210,5 +210,5 @@ This document contains verified, empirical facts and measured metrics for the **
 | **Unit Test Passing** | 43 passed, 0 failed | `./mvnw test -Dtest="!*IntegrationTest..."` | `Tests run: 43, Failures: 0, Errors: 0, Skipped: 0` |
 | **Service Line Coverage** | 70.57% (223/316 lines) | `target/site/jacoco/jacoco.csv` | 223 covered lines out of 316 lines in service packages |
 | **CI Build Status** | Passing (Success) | GitHub Actions Run `44566572062` | `Run 44566572062: commit 24c865a -> completed / success` |
-| **Live Health Check** | HTTP 200 `UP` | `curl -s https://library-api-o22a.onrender.com/actuator/health` | `{"status":"UP","groups":["liveness","readiness"]}` |
+| **Live Health Check** | HTTP 200 `UP` | `curl -s https://library-api-byziad.vercel.app/actuator/health` | `{"status":"UP","groups":["liveness","readiness"]}` |
 | **Concurrency Protection**| Exactly 1 succeeds | `LoanConcurrencyIntegrationTest.java#L117-L133` | `assertThat(result1 ^ result2).isTrue()`, copies = 0 |
